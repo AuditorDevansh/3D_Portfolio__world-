@@ -1,43 +1,24 @@
-# 🌐 3D Portfolio World
+# The Field Line · Devansh Mishra
 
-[![Live Demo](https://img.shields.io/badge/Demo-3d--portfolio--world.vercel.app-brightgreen?style=for-the-badge&logo=vercel)](https://3-d-portfolio-world.vercel.app)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Made with Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
+A small railway tour through work in Salesforce automation and offline-first web development. The train connects the overview to the Salesforce Lab, Ground Truth and Trailhead stations. The case studies also work as a regular page: no tour, mouse, or WebGL required.
 
-An interactive, immersive 3D portfolio experience built to showcase projects, skills, and creative work in a dynamic web environment.
+## Run locally
 
-🚀 **[View Live Demo](https://3-d-portfolio-world.vercel.app)**
+```sh
+npm ci
+npm run dev
+```
 
----
+Open `http://localhost:3000`. To check the production build, use `npm run build` and `npm start`.
 
-## ✨ Features
+## How the tour works
 
-- **Interactive 3D Environment**: Explore a canvas designed to showcase projects in 3D space.
-- **Dynamic Project Cards**: Interactive cards with detailed project breakdowns and links.
-- **Fully Responsive**: Optimized for high performance across desktop, tablet, and mobile browsers.
-- **Smooth Animations**: Seamless transitions and camera controls for an engaging user experience.
+- Start and move between stops with the labeled controls, or use Left/Right while focus is in the step navigation.
+- **Static view** replaces WebGL with an illustrated map. Systems that prefer reduced motion switch stops without camera travel. No WebGL falls back to the illustrated map automatically.
+- Read both case studies directly below the tour. The healthcare example is a synthetic training demo, not a production deployment.
 
----
+Next.js, React, TypeScript, Three.js and CSS. The scene is original procedural geometry; no third-party 3D models, runtimes or asset servers are needed.
 
-## 🛠️ Tech Stack
+The journey-first approach was inspired by [Bruno’s CDG Express experience](https://www.bruno.co/hello-paris). The site’s scenery, name, copy and interface are original.
 
-- **Framework**: [Next.js](https://nextjs.org/) / React
-- **3D & Graphics**: Three.js / React Three Fiber
-- **Languages**: TypeScript, JavaScript
-- **Styling**: CSS Modules / Custom Styling
-- **Hosting**: [Vercel](https://vercel.com)
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-Ensure you have **Node.js** (v18 or higher) and **npm** or **yarn** installed.
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone [https://github.com/AuditorDevansh/3D_Portfolio__world-.git](https://github.com/AuditorDevansh/3D_Portfolio__world-.git)
-   cd 3D_Portfolio__world-
+[GitHub profile](https://github.com/AuditorDevansh) · [License](LICENSE)
