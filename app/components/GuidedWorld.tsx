@@ -180,7 +180,16 @@ export default function GuidedWorld({ stop, onStatus }: Props) {
     let progress = stations[currentStop.current].t;
     const look = stations[currentStop.current].look.clone();
     const goal = new T.Vector3();
+    const opening = currentStop.current === 0 && !motion.matches;
     camera.position.copy(stations[currentStop.current].camera);
+    if (opening) {
+      // Enter from a trackside angle; an immediate Start smoothly retargets from this pose.
+      camera.position.sub(look)
+        .applyAxisAngle(v(0,1,0), -.16)
+        .multiplyScalar(1.12)
+        .add(look);
+      camera.position.y += .58;
+    }
     let snap = true;
 
     function render(now: number) {
@@ -210,8 +219,11 @@ export default function GuidedWorld({ stop, onStatus }: Props) {
     invalidate.current = () => { if (!contextLost && !frame) frame = window.requestAnimationFrame(render); };
     function resize() {
       if (!host) return;
-      width = Math.max(1,host.clientWidth);
-      height = Math.max(1,host.clientHeight);
+      const nextWidth = Math.max(1,host.clientWidth);
+      const nextHeight = Math.max(1,host.clientHeight);
+      if (width === nextWidth && height === nextHeight) return;
+      width = nextWidth;
+      height = nextHeight;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,width < 600 ? 1.35 : 1.6));
       renderer.setSize(width,height,false);
       camera.aspect = width/height;
@@ -239,6 +251,7 @@ export default function GuidedWorld({ stop, onStatus }: Props) {
     renderer.domElement.addEventListener("webglcontextrestored",onRestore);
     motion.addEventListener("change",onMotion);
     resize();
+    if (opening) snap = false;
     if (frame) window.cancelAnimationFrame(frame);
     render(performance.now());
     onStatus("ready");

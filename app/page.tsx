@@ -67,13 +67,13 @@ export default function Page() {
           <a href={profile}>GitHub <span aria-hidden="true">↗︎</span></a>
         </nav>
       </header>
-      <section className="hero wrap" aria-label="Guided portfolio">
+      <section className="hero wrap" aria-label="Guided portfolio" data-station={current.index}>
         <div className="hero-copy">
           <p className="eyebrow"><span></span> THE FIELD LINE <span className="eyebrow-divider"></span> DEVANSH MISHRA</p>
           <p aria-live="polite" aria-atomic="true" className="sr-only">{current.label}. {current.title} {current.cue}</p>
           <div className="stop-intro">
             {stops.map((station, i) => (
-              <div key={station.label} className={i === stop ? undefined : "inactive-stop"} aria-hidden={i !== stop ? true : undefined}>
+              <div key={station.label} className={i === stop ? "current-stop" : "inactive-stop"} aria-hidden={i !== stop ? true : undefined}>
                 <p className="chapter">{station.index} / {station.label}</p>
                 {i === 0
                   ? <h1>Build with care.<br/><em>Show the work.</em></h1>

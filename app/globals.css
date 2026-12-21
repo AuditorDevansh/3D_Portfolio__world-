@@ -97,3 +97,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-off
 }
 @media(max-width:350px){.wrap{width:calc(100% - 26px)}.hero{width:100%;padding-inline:13px}.site-header nav{gap:7px}.tour-nav button{font-size:.59rem}.stage-top,.stage-bottom{letter-spacing:.047em}.case dl div{grid-template-columns:67px 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+@media(prefers-reduced-motion:no-preference){
+  /* One brief station arrival; this transforms paint only, not the measured control layout. */
+  .current-stop .chapter{animation:station-arrival .31s cubic-bezier(.18,.7,.25,1) both}
+  .current-stop h1:not(.sr-only),.current-stop .stop-title{animation:station-arrival .43s cubic-bezier(.18,.7,.25,1) .044s both}
+  .current-stop .hero-lead{animation:station-arrival .39s cubic-bezier(.18,.7,.25,1) .076s both}
+  .stage-bg::before{animation:horizon-open .58s cubic-bezier(.18,.7,.25,1) both}
+  .world-mount canvas{animation:rail-open .28s ease-out both}
+  @keyframes station-arrival{from{opacity:.67;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes horizon-open{from{opacity:.35;transform:translateX(-18%) translateY(11px) scale(.95)}to{opacity:.53;transform:translateX(-18%) translateY(0) scale(1)}}
+  @keyframes rail-open{from{opacity:.55}to{opacity:1}}
+}
