@@ -29,7 +29,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-off
 .eyebrow>span:first-child,.stage-top i{display:inline-block;flex:none;width:7px;height:7px;border-radius:50%;background:var(--signal)}
 .eyebrow-divider{width:13px;height:1px;background:#8b6864}
 .chapter{color:#793829;margin:0 0 .68rem}
-.stop-intro{min-height:242px}
+.stop-intro{min-height:242px}.stop-intro,.guide-cues{display:grid}.stop-intro>*,.guide-cues>*{grid-area:1/1}.inactive-stop{visibility:hidden}
 .stop-intro h1,.stop-title{font:500 clamp(3.3rem,5.95vw,7rem)/.94 var(--display);letter-spacing:-.062em;margin:0;max-width:11ch}
 .stop-intro h1 em{color:#893c2d;font-weight:400}
 .stop-title{font-size:clamp(3rem,6vw,6.8rem);max-width:10ch;line-height:.91}
@@ -62,9 +62,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-off
 .tour-nav button small{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid #8a6561;background:var(--paper);font:700 .6rem var(--mono);color:#684747;margin-bottom:6px}
 .tour-nav button[aria-current]{color:var(--ink);font-weight:820}
 .tour-nav button[aria-current] small{background:var(--signal);border-color:var(--signal);color:#fff3e5}
-.tour-nav button:not(:disabled):hover{color:var(--signal)}
+.tour-nav button:not([aria-disabled="true"]):hover{color:var(--signal)}
 .tour-nav .step-arrow{font-size:1.12rem;border:1px solid #89645f;padding:0;min-height:44px;border-radius:3px}
-.tour-nav button:disabled{opacity:.5}
+.tour-nav button[aria-disabled="true"],.motion-toggle[aria-disabled="true"]{opacity:.5;cursor:default}
 .case-section{border-top:1px solid var(--line);padding-block:51px 34px;scroll-margin-top:18px}
 .case-section .eyebrow{margin-bottom:.85rem}
 .case-section h2{font:500 clamp(2.4rem,5.2vw,5.6rem)/.94 var(--display);letter-spacing:-.067em;margin:0}

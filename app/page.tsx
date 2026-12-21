@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState, type KeyboardEvent } from "react";
+import { useState, useCallback, type KeyboardEvent } from "react";
 
 const GuidedWorld = dynamic(() => import("./components/GuidedWorld"), { ssr: false });
 
@@ -42,6 +42,11 @@ export default function Page() {
   const [stop, setStop] = useState(0);
   const [sceneStatus, setSceneStatus] = useState<"loading" | "ready" | "fallback">("loading");
   const [staticView, setStaticView] = useState(false);
+  const [sceneSeen, setSceneSeen] = useState(false);
+  const handleSceneStatus = useCallback((status: typeof sceneStatus) => {
+    setSceneStatus(status);
+    if (status === "ready") setSceneSeen(true);
+  }, []);
   const current = stops[stop];
   const advance = () => setStop((n) => n === stops.length - 1 ? 0 : n + 1);
   const retreat = () => setStop((n) => Math.max(0, n - 1));
@@ -65,18 +70,23 @@ export default function Page() {
       <section className="hero wrap" aria-label="Guided portfolio">
         <div className="hero-copy">
           <p className="eyebrow"><span></span> THE FIELD LINE <span className="eyebrow-divider"></span> DEVANSH MISHRA</p>
-          <div aria-live="polite" aria-atomic="true" className="stop-intro">
-            <p className="chapter">{current.index} / {current.label}</p>
-            {stop === 0
-              ? <h1>Build with care.<br/><em>Show the work.</em></h1>
-              : <><h1 className="sr-only">Devansh Mishra’s guided portfolio</h1><h2 className="stop-title">{current.title}</h2></>}
-            <p className="hero-lead">{current.body}</p>
+          <p aria-live="polite" aria-atomic="true" className="sr-only">{current.label}. {current.title} {current.cue}</p>
+          <div className="stop-intro">
+            {stops.map((station, i) => (
+              <div key={station.label} className={i === stop ? undefined : "inactive-stop"} aria-hidden={i !== stop ? true : undefined}>
+                <p className="chapter">{station.index} / {station.label}</p>
+                {i === 0
+                  ? <h1>Build with care.<br/><em>Show the work.</em></h1>
+                  : <><h1 className="sr-only">Devansh Mishra’s guided portfolio</h1><h2 className="stop-title">{station.title}</h2></>}
+                <p className="hero-lead">{station.body}</p>
+              </div>
+            ))}
           </div>
           <div className="hero-links">
             <button className="primary" type="button" onClick={advance}>{stop === 0 ? "Start the tour" : stop === 3 ? "Restart tour" : "Next stop"} <span aria-hidden="true">↗︎</span></button>
             {"anchor" in current ? <a href={"#" + current.anchor}>Read the field notes <span aria-hidden="true">↓</span></a> : stop === 3 ? <a href={trailhead}>View Trailblazer profile <span aria-hidden="true">↗︎</span></a> : <a href="#case-studies">Skip to case studies <span aria-hidden="true">↓</span></a>}
           </div>
-          <div className="guide"><span className="guide-icon" aria-hidden="true">✧</span><div><b>FROM YOUR GUIDE</b><p>{current.cue}</p></div></div>
+          <div className="guide"><span className="guide-icon" aria-hidden="true">✧</span><div><b>FROM YOUR GUIDE</b><div className="guide-cues">{stops.map((station, i) => <p key={station.label} className={i === stop ? undefined : "inactive-stop"} aria-hidden={i !== stop ? true : undefined}>{station.cue}</p>)}</div></div></div>
         </div>
         <div className="experience">
           <div className="stage" aria-label="Illustrated portfolio route">
@@ -97,18 +107,18 @@ export default function Page() {
                 <path d="M433 256V174H448V256M428 174L440 153L453 174" fill="#bf703f" stroke="#ffdba4"/>
               </svg>
             </div>
-            {!staticView && <GuidedWorld stop={stop} onStatus={setSceneStatus} />}
+            {!staticView && <GuidedWorld stop={stop} onStatus={handleSceneStatus} />}
             <div className="stage-bottom">
               <span>{staticView || sceneStatus === "fallback" ? "ILLUSTRATED MAP" : sceneStatus === "ready" ? "GUIDED 3D WORLD" : "LOADING 3D WORLD"}</span>
-              {sceneStatus === "ready" || staticView ? <button className="motion-toggle" type="button" onClick={() => { if (staticView) setSceneStatus("loading");setStaticView(!staticView); }}>{staticView ? "Enable 3D" : "Static view"}</button> : null}
+              {sceneSeen ? <button className="motion-toggle" type="button" aria-disabled={sceneStatus === "loading" ? true : undefined} onClick={() => { if (sceneStatus === "loading") return; if (staticView) setSceneStatus("loading"); setStaticView(!staticView); }}>{staticView ? "Enable 3D" : sceneStatus === "loading" ? "Loading 3D" : "Static view"}</button> : null}
             </div>
           </div>
           <nav className="tour-nav" aria-label="Tour steps" onKeyDown={handleArrows}>
-            <button className="step-arrow" type="button" onClick={retreat} disabled={stop === 0} aria-label="Previous stop">←</button>
+            <button className="step-arrow" type="button" onClick={retreat} aria-disabled={stop === 0 ? true : undefined} aria-label="Previous stop">←</button>
             <ol>
               {stops.map((station, i) => <li key={station.label}><button type="button" aria-current={i === stop ? "step" : undefined} onClick={() => setStop(i)}><small>{station.index}</small><span>{station.label}</span></button></li>)}
             </ol>
-            <button className="step-arrow" type="button" onClick={() => setStop((n) => Math.min(stops.length - 1, n + 1))} disabled={stop === stops.length - 1} aria-label="Next stop">→</button>
+            <button className="step-arrow" type="button" onClick={() => setStop((n) => Math.min(stops.length - 1, n + 1))} aria-disabled={stop === stops.length - 1 ? true : undefined} aria-label="Next stop">→</button>
           </nav>
         </div>
       </section>
